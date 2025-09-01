@@ -1,0 +1,48 @@
+JPEG COMPRESSOR MIGRATION TO V0
+==============================
+
+PROJECT OVERVIEW:
+Professional JPEG compression web application with multi-format support.
+
+CURRENT ARCHITECTURE:
+- Frontend: React 18 + TypeScript + Vite + shadcn/ui
+- Backend: Express.js + TypeScript + Sharp + Multer
+- Database: PostgreSQL + Drizzle ORM
+- Auth: Custom email/password + Replit Auth
+- Payments: Stripe subscriptions
+- File Processing: Sharp.js + dcraw for RAW formats
+
+KEY FEATURES TO MIGRATE:
+1. Drag-and-drop file upload with progress tracking
+2. Multi-format compression (JPEG, PNG, WEBP, AVIF, TIFF)
+3. RAW format support (CR2, ARW, DNG, NEF, ORF, RAF, RW2)
+4. User tiers: Anonymous, Free Registered, Pro, Enterprise
+5. Batch processing and ZIP downloads
+6. Real-time compression statistics
+7. API access with key management
+8. Subscription management with Stripe
+
+MIGRATION REQUIREMENTS:
+- Convert Express routes to Next.js Route Handlers
+- Migrate React components to Next.js App Router
+- Keep PostgreSQL schema (important: preserve existing ID types)
+- Maintain Sharp.js image processing
+- Convert authentication to NextAuth.js
+- Preserve Stripe integration
+- Keep existing UI components (shadcn/ui)
+
+ENVIRONMENT VARIABLES NEEDED:
+- DATABASE_URL (PostgreSQL)
+- STRIPE_SECRET_KEY
+- STRIPE_WEBHOOK_SECRET
+- NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+- SENDGRID_API_KEY
+- SENDGRID_FROM_EMAIL
+- NEXTAUTH_SECRET
+- NEXTAUTH_URL
+
+SPECIAL NOTES:
+- RAW file processing uses dcraw + ImageMagick pipeline
+- File size limits: Anonymous (100MB), Free (10MB), Pro+ (unlimited)
+- Operation limits: Anonymous (25/day), Free (500/month), Pro (10K/month)
+- Critical: Preserve working ARW/DNG conversion functionality
